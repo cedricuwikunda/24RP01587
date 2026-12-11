@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RP Musanze College | RP/FYP PORTAL (24RP01587)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">RP</div>
+      <div>
+        <h1>RP Musanze College — RP/FYP PORTAL</h1>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="userPill" class="pill hidden"></span>
+      <button id="logoutBtn" class="btn btn-light btn-sm hidden" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <!-- AUTHENTICATION PORTAL -->
+    <section id="authSection" class="auth-shell">
+      <div class="card">
+        <div class="tabs" id="authTabs">
+          <button class="tab-btn active" data-auth-tab="login" type="button">Login</button>
+          <button class="tab-btn" data-auth-tab="student-register" type="button">Sign Up</button>
+        </div>
+
+        <!-- Unified Login (All Users: Student, Supervisor, Program Admin) -->
+        <form id="loginForm" data-auth-panel="login">
+          <div class="form-group">
+            <label for="loginIdentifier">Registration Number, Email, or Username</label>
+            <input
+              id="loginIdentifier"
+              name="Identifier"
+              placeholder="Enter registration number, email, or username"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              id="loginPassword"
+              name="Password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+
+        <!-- Student Register -->
+        <form id="studentRegisterForm" class="hidden" data-auth-panel="student-register">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regNo">Registration Number</label>
+              <input id="regNo" name="StudentRegNumber" placeholder="e.g. 24RP01587" required />
+            </div>
+            <div class="form-group">
+              <label for="regOption">Program Option</label>
+              <select id="regOption" name="OptionCode" required></select>
+            </div>
+            <div class="form-group">
+              <label for="regFirst">First Name</label>
+              <input id="regFirst" name="StudentFirstName" required />
+            </div>
+            <div class="form-group">
+              <label for="regLast">Last Name</label>
+              <input id="regLast" name="StudentLastName" required />
+            </div>
+            <div class="form-group">
+              <label for="regGender">Gender</label>
+              <select id="regGender" name="StudentGender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Phone Number</label>
+              <input id="regPhone" name="StudentPhoneNumber" placeholder="+25078..." required />
+            </div>
+            <div class="form-group full">
+              <label for="regEmail">Email Address</label>
+              <input id="regEmail" name="StudentEmail" type="email" placeholder="student@rpmusanze.ac.rw" required />
+            </div>
+            <div class="form-group full">
+              <label for="regPass">Password (min 6 characters)</label>
+              <input id="regPass" name="Password" type="password" minlength="6" required />
+            </div>
+          </div>
+          <button class="btn btn-accent" type="submit">Create Student Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED WORKSPACE -->
+    <section id="appSection" class="hidden">
+      <div id="dashboardBanner" class="card" style="padding: 16px 20px; margin-bottom: 14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2 id="dashboardTitle" class="card-title" style="margin:0;">Dashboard</h2>
+            <div id="dashboardSubtitle" class="muted"></div>
+          </div>
+          <span id="dashboardPathPill" class="badge badge-approved"></span>
+        </div>
+      </div>
+      <div class="tabs" id="mainNavTabs"></div>
+
+      <!-- TAB 1: SEARCH PROJECTS ARCHIVE (All Roles) -->
+      <div id="view-archive" class="view-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Search Final Year Projects Archive</h2>
+              <div class="muted">Verify existing projects, review abstracts, dissertations, and source codes to avoid duplication.</div>
+            </div>
+          </div>
+          <form id="archiveSearchForm" class="search-bar">
+            <input id="searchQuery" placeholder="Search by title, code, problem, solution, abstract, or student..." />
+            <select id="searchOption">
+              <option value="">All Program Options</option>
+            </select>
+            <select id="searchStatus">
+              <option value="">All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Approved">Approved</option>
+              <option value="Pending">Pending</option>
+            </select>
+            <select id="searchMarket">
+              <option value="">Any Market Status</option>
+              <option value="On Market">On Market</option>
+              <option value="Promoted">Promoted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Not Ready">Not Ready</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div id="archiveResults" class="project-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: STUDENT - MY PROPOSALS & DELIVERABLES -->
+      <div id="view-my-projects" class="view-panel hidden">
+        <div id="studentStatsGrid" class="stats-grid"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">My Project Proposals &amp; Progress</h2>
+              <div class="muted">You can modify or delete a proposal only before Program approval. After approval, upload deliverables and interact with your supervisor.</div>
+            </div>
+            <button class="btn btn-accent btn-sm" id="jumpToSubmitBtn" type="button">+ New Proposal</button>
+          </div>
+          <div id="myProjectsList" class="project-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: STUDENT - SUBMIT PROPOSAL -->
+      <div id="view-submit-proposal" class="view-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Submit Project Proposal to Program</h2>
+              <div class="muted">Run the originality check before submitting to confirm your project is not a redundant clone.</div>
+            </div>
+          </div>
+          <form id="submitProposalForm" enctype="multipart/form-data">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="propName">Project Name *</label>
+                <input id="propName" name="ProjectName" placeholder="e.g. Smart Coffee Bean Sorting & Grading System" required />
+              </div>
+              <div class="form-group">
+                <label for="propOption">Program Option *</label>
+                <select id="propOption" name="OptionCode" required></select>
+              </div>
+              <div class="form-group full">
+                <label for="propProblems">Project Problems (Society Challenge Addressed) *</label>
+                <textarea id="propProblems" name="ProjectProblems" placeholder="Describe the concrete problem in society..." required></textarea>
+              </div>
+              <div class="form-group full">
+                <label for="propSolutions">Project Solutions (Proposed Innovation) *</label>
+                <textarea id="propSolutions" name="ProjectSolutions" placeholder="Explain how your system solves the problem..." required></textarea>
+              </div>
+              <div class="form-group full">
+                <label for="propAbstract">Project Abstract *</label>
+                <textarea id="propAbstract" name="ProjectAbstract" placeholder="Concise technical summary and expected impact..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="propDissUrl">Proposal / Dissertation Document (Optional URL or File)</label>
+                <input id="propDissUrl" name="ProjectDissertationUrl" placeholder="https://... (optional)" />
+                <input id="propDissFile" name="dissertation" type="file" accept=".pdf,.doc,.docx" />
+              </div>
+              <div class="form-group">
+                <label for="propSrcUrl">Source Code Repository (Optional URL or Archive)</label>
+                <input id="propSrcUrl" name="ProjectSourceCodesUrl" placeholder="https://github.com/... (optional)" />
+                <input id="propSrcFile" name="sourceCodes" type="file" accept=".zip,.rar,.7z,.tar,.gz" />
+              </div>
+            </div>
+            <div class="actions-row">
+              <button id="checkSimilarityBtn" class="btn btn-outline" type="button">Check Redundancy / Originality</button>
+              <button class="btn btn-primary" type="submit">Submit Proposal to Program</button>
+            </div>
+            <div id="similarityReport" class="hidden"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: SUPERVISOR - ASSIGNED PROJECTS -->
+      <div id="view-supervisor" class="view-panel hidden">
+        <div id="supervisorStatsGrid" class="stats-grid"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Assigned Student Projects (Supervisor Workspace)</h2>
+              <div class="muted">Guide assigned students directly, review dissertation &amp; source codes upon completion, and recommend market review.</div>
+            </div>
+          </div>
+          <div id="supervisorProjectsList" class="project-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PROGRAM ADMIN - REVIEW, ASSIGNMENT & MARKET PROMOTION -->
+      <div id="view-admin-overview" class="view-panel hidden">
+        <div id="adminStatsGrid" class="stats-grid"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Program Proposal Review, Supervisor Assignment &amp; Market Follow-Up</h2>
+              <div class="muted">Verify uniqueness, approve/reject proposals, assign supervisors, and promote completed innovations to operate on the market.</div>
+            </div>
+            <select id="adminFilterStatus" style="max-width: 210px;">
+              <option value="">All Projects</option>
+              <option value="Pending">Pending Review</option>
+              <option value="Approved">Approved</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Student &amp; Option</th>
+                  <th>Supervisor</th>
+                  <th>Status &amp; Market</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProjectsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: PROGRAM ADMIN - SUPERVISORS, OPTIONS & DEPARTMENTS -->
+      <div id="view-admin-directory" class="view-panel hidden">
+        <div class="form-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Add Supervisor</h2>
+            </div>
+            <form id="addSupervisorForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input name="SpervisorFirstName" required />
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input name="SupervisorLastName" required />
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input name="SupervisorEmail" type="email" required />
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input name="SpervisorPhoneNumber" required />
+                </div>
+                <div class="form-group">
+                  <label>Specialization</label>
+                  <input name="Specialization" placeholder="e.g. AI, IoT, Civil" />
+                </div>
+                <div class="form-group">
+                  <label>Initial Password</label>
+                  <input name="Password" type="password" value="Supervisor@123" required />
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Add Supervisor</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Add Program Option &amp; Department</h2>
+            </div>
+            <form id="addOptionForm" style="margin-bottom: 16px;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Option Code</label>
+                  <input name="OptionCode" placeholder="e.g. AI" required />
+                </div>
+                <div class="form-group">
+                  <label>Option Name</label>
+                  <input name="OptionName" placeholder="e.g. Applied AI & Robotics" required />
+                </div>
+              </div>
+              <button class="btn btn-accent btn-sm" type="submit">Add Option</button>
+            </form>
+            <form id="addDepartmentForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Department Code</label>
+                  <input name="DepartmentCode" placeholder="e.g. DAA" required />
+                </div>
+                <div class="form-group">
+                  <label>Department Name</label>
+                  <input name="DepartmentName" placeholder="Department Name" required />
+                </div>
+                <div class="form-group full">
+                  <label>Linked Option</label>
+                  <select id="deptOptionSelect" name="OptionCode"></select>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" type="submit">Add Department</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Supervisors Directory</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Specialization</th>
+                  <th>Latest Project</th>
+                  <th>Total Assigned</th>
+                </tr>
+              </thead>
+              <tbody id="supervisorsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Registered Students</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reg Number</th>
+                  <th>Full Name</th>
+                  <th>Gender</th>
+                  <th>Option</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: PROJECT DETAILS & INTERACTION -->
+  <div id="projectModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalProjectTitle" style="margin:0;">Project Details</h3>
+          <div id="modalProjectSub" class="muted"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('projectModal')" type="button">Close</button>
+      </div>
+      <div id="modalProjectBody"></div>
+      <div id="modalInteractionSection" class="hidden" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);">
+        <h4 style="margin: 0 0 10px;">Direct Student – Supervisor – Program Interaction</h4>
+        <div id="interactionThread" class="thread-box"></div>
+        <form id="interactionForm" enctype="multipart/form-data">
+          <input type="hidden" id="interactionProjectCode" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="interactionStage">Project Stage</label>
+              <select id="interactionStage" name="Stage">
+                <option value="Proposal">Proposal</option>
+                <option value="Progress" selected>Progress</option>
+                <option value="Completion">Completion</option>
+                <option value="Market">Market Promotion</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="interactionAttachment">Attachment (Optional)</label>
+              <input id="interactionAttachment" name="attachment" type="file" />
+            </div>
+            <div class="form-group full">
+              <label for="interactionMessage">Message</label>
+              <textarea id="interactionMessage" name="Message" placeholder="Write feedback, milestone update, or completion question..." required></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT PROPOSAL (Before Approval) -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Modify Proposal (Before Approval)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('editModal')" type="button">Close</button>
+      </div>
+      <form id="editProposalForm" enctype="multipart/form-data">
+        <input type="hidden" id="editProjectCode" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Project Name</label>
+            <input id="editName" name="ProjectName" required />
+          </div>
+          <div class="form-group">
+            <label>Program Option</label>
+            <select id="editOption" name="OptionCode" required></select>
+          </div>
+          <div class="form-group full">
+            <label>Project Problems</label>
+            <textarea id="editProblems" name="ProjectProblems" required></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Project Solutions</label>
+            <textarea id="editSolutions" name="ProjectSolutions" required></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Project Abstract</label>
+            <textarea id="editAbstract" name="ProjectAbstract" required></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: UPLOAD DELIVERABLES UPON COMPLETION -->
+  <div id="deliverablesModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Submit Dissertation Book &amp; Source Codes</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('deliverablesModal')" type="button">Close</button>
+      </div>
+      <form id="deliverablesForm" enctype="multipart/form-data">
+        <input type="hidden" id="delivProjectCode" />
+        <div class="form-group">
+          <label>Dissertation Book URL (or upload PDF/DOCX below)</label>
+          <input id="delivDissUrl" name="ProjectDissertationUrl" placeholder="https://..." />
+          <input name="dissertation" type="file" accept=".pdf,.doc,.docx" />
+        </div>
+        <div class="form-group">
+          <label>Implemented Source Codes URL (or upload ZIP/RAR below)</label>
+          <input id="delivSrcUrl" name="ProjectSourceCodesUrl" placeholder="https://github.com/..." />
+          <input name="sourceCodes" type="file" accept=".zip,.rar,.7z,.tar,.gz" />
+        </div>
+        <div class="form-group">
+          <label>Completion Note for Supervisor</label>
+          <textarea name="CompletionNote" placeholder="Summarize completed implementation and dissertation chapters..."></textarea>
+        </div>
+        <button class="btn btn-accent" type="submit">Upload Deliverables &amp; Notify Supervisor</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN REVIEW & ASSIGN SUPERVISOR -->
+  <div id="adminReviewModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Review Proposal &amp; Assign Supervisor</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminReviewModal')" type="button">Close</button>
+      </div>
+      <div id="adminSimilarityBox" class="hidden" style="margin-bottom: 14px;"></div>
+      <form id="adminReviewForm">
+        <input type="hidden" id="reviewProjectCode" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Decision / Status</label>
+            <select id="reviewStatus" name="ProjectStatus" required>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Assign Supervisor</label>
+            <select id="reviewSupervisor" name="AssignedSupervisorEmail">
+              <option value="">-- Select Supervisor --</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Program Remarks</label>
+            <textarea id="reviewRemarks" name="ApprovalRemarks" placeholder="Feedback on originality, scope, or supervisor assignment..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Save Review &amp; Assignment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN MARKET PROMOTION -->
+  <div id="marketModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Market Promotion &amp; Innovation Follow-Up</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('marketModal')" type="button">Close</button>
+      </div>
+      <form id="marketForm">
+        <input type="hidden" id="marketProjectCode" />
+        <div class="form-group">
+          <label>Market Readiness Status</label>
+          <select id="marketStatusSelect" name="MarketStatus" required>
+            <option value="Not Ready">Not Ready</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Promoted">Promoted</option>
+            <option value="On Market">On Market</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Promotion / Incubation Notes</label>
+          <textarea id="marketNotesInput" name="MarketNotes" placeholder="Record industry partners, expo showcases, or commercialization facilitation..."></textarea>
+        </div>
+        <button class="btn btn-accent" type="submit">Update Market Follow-Up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SUPERVISOR STATUS UPDATE -->
+  <div id="supStatusModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Update Supervision Progress / Completion</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('supStatusModal')" type="button">Close</button>
+      </div>
+      <form id="supStatusForm">
+        <input type="hidden" id="supProjectCode" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Project Progress Status</label>
+            <select id="supStatusSelect" name="ProjectStatus">
+              <option value="Approved">Approved</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Market Recommendation</label>
+            <select id="supMarketSelect" name="MarketStatus">
+              <option value="Not Ready">Not Ready</option>
+              <option value="Under Review">Recommend for Market Review</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Supervisor Feedback / Completion Remark</label>
+            <textarea id="supRemarkInput" name="Remark" placeholder="Write feedback for the student..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-accent" type="submit">Save Supervision Update</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
