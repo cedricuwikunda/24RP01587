@@ -30,28 +30,6 @@ Defined in [database/fyp.sql](database/fyp.sql) and initialized automatically vi
 - `Supervisor` (`SupervisorEmail` PK, `SpervisorFirstName`, `SupervisorLastName`, `SpervisorPhoneNumber`, `ProjectCode` FK, `SupervisorPassword`, `Specialization`)
 - `ProgramAdmin` & `ProjectInteraction`
 
-## Setup & Running
-
-1. **Start MySQL** (e.g., open XAMPP Control Panel and start **MySQL**).
-2. Configure `.env` if your MySQL credentials differ from defaults (`127.0.0.1:3306`, user `root`, empty password):
-   ```bash
-   cp .env.example .env
-   ```
-3. **Install dependencies** (already installed if `node_modules` is present):
-   ```bash
-   npm install
-   ```
-4. **Initialize the `FYP` database & seed demo data**:
-   ```bash
-   npm run init-db
-   ```
-5. **Start the Express server**:
-   ```bash
-   npm start
-   ```
-6. Open `http://localhost:3000` in your browser.
-
-## Demo Accounts (seeded by `npm run init-db`)
 
 | Role | Identifier | Password |
 | :--- | :--- | :--- |
